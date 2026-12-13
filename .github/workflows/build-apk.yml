@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'WIN03-Android-Project-Updated.zip'
+      - '.github/workflows/WIN03-Android-Project-Updated.zip'
       - '.github/workflows/build-apk.yml'
 
 permissions:
@@ -31,10 +31,12 @@ jobs:
           gradle-version: '8.9'
 
       - name: Extract Android project
-        run: unzip -q "WIN03-Android-Project-Updated.zip" -d android-project
+        run: |
+          unzip -q ".github/workflows/WIN03-Android-Project-Updated.zip" -d android-project
 
       - name: Build Debug APK
-        run: gradle --no-daemon -p android-project :app:assembleDebug
+        run: |
+          gradle --no-daemon -p android-project :app:assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
